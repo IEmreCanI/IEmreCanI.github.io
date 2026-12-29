@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKÜ Espor | Yılbaşı Sticker Avı</title>
+  <style>
+    :root {
+      --bg: #12091d;
+      --card: #1d1130;
+      --purple: #6b21a8;
+      --gold: #f5c542;
+      --text: #f3e8ff;
+      --muted: #b79fd4;
+      --found: #22c55e;
+      --searching: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: radial-gradient(circle at top, #281242, var(--bg) 60%); color: var(--text); min-height: 100vh; padding: 20px 14px 48px; }
+    .container { max-width: 720px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 20px; }
+    .hero-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+    .badge { display: inline-block; background: rgba(245, 197, 66, 0.14); color: var(--gold); border: 1px solid rgba(245, 197, 66, 0.35); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 26px; color: var(--gold); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .progress-box { background: var(--card); border: 1px solid rgba(245, 197, 66, 0.25); border-radius: 14px; padding: 14px; margin: 18px 0; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .bar { height: 10px; background: #2d1b46; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--gold)); width: 0%; transition: width 0.3s ease; }
+
+    .filters { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .filters button { background: var(--card); color: var(--text); border: 1px solid #3c245d; padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+    .filters button.active { background: var(--gold); color: #160a24; border-color: var(--gold); font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card { background: var(--card); border: 1px solid #351f54; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .card.found { border-color: rgba(34, 197, 94, 0.45); }
+
+    .photo-wrap { position: relative; aspect-ratio: 4/3; background: #160c24; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder { color: var(--muted); font-size: 13px; text-align: center; padding: 12px; }
+    .status-pill { position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #0f0a17; }
+    .status-pill.found { background: var(--found); }
+    .status-pill.searching { background: var(--searching); }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 16px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .diff { font-size: 11px; color: var(--gold); border: 1px solid rgba(245, 197, 66, 0.35); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    .reward { font-size: 13px; color: var(--gold); font-weight: 600; }
+    .clue { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .finder { margin-top: auto; padding-top: 8px; font-size: 12px; color: #86efac; border-top: 1px solid #2d1b46; }
+
+    .cta { display: block; text-align: center; margin-top: 24px; background: #22c55e; color: #06210f; text-decoration: none; font-weight: 800; padding: 14px; border-radius: 12px; font-size: 15px; }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img class="hero-logo" src="img/aku-espor-logo.png" alt="AKÜ Espor Logosu" />
+      <div class="badge">AKÜ ESPOR • YILBAŞI ÖZEL</div>
+      <h1>Kampüs Sticker Avı</h1>
+      <p>Toplam 7 sticker gizlendi. Bulduğun sticker'ın fotoğrafını çekip WhatsApp'tan gönder, ödülünü kap!</p>
+    </header>
+
+    <div class="progress-box">
+      <div class="progress-top">
+        <span>İlerleme Durumu</span>
+        <span id="progress-text">0 / 8 Bulundu</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="progress-bar"></div></div>
+    </div>
+
+    <div class="filters">
+      <button class="active" data-filter="all">Tümü</button>
+      <button data-filter="searching">Aranıyor</button>
+      <button data-filter="found">Bulundu</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <a class="cta" href="https://wa.me/905458225642?text=AK%C3%9C%20Espor%20sticker%C4%B1n%C4%B1%20buldum!" target="_blank">
+      Sticker Buldum! WhatsApp'tan Fotoğraf Gönder
+    </a>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Bulunan sticker" />
+  </div>
+
+  <script>
+    const STICKERS = [
+      {
+        id: 1,
+        title: "Vadi Kafe Civarı",
+        difficulty: "Kolay",
+        reward: "LoL/Valorant Kodu",
+        clue: "İpucu yakında eklenecek...",
+        found: false,
+        finder: "",
+        image: ""
+      },
+      {
+        id: 2,
+        title: "FEF - Eğitim Fakültesi Civarı",
+        difficulty: "Kolay",
+        reward: "LoL/Valorant Kodu",
+        clue: "İpucu yakında eklenecek...",
+        found: false,
+        finder: "",
+        image: ""
+      },
+      {
+        id: 3,
+        title: "Kütüphane Civarı",
+        difficulty: "Kolay",
+        reward: "LoL/Valorant Kodu",
+        clue: "İpucu yakında eklenecek...",
+        found: false,
+        finder: "",
+        image: ""
+      },
+      {
+        id: 4,
+        title: "Rektörlük Civarı",
+        difficulty: "Orta",
+        reward: "LoL/Valorant Kodu",
+        clue: "İpucu yakında eklenecek...",
+        found: false,
+        finder: "",
+        image: ""
+      },
+      {
+        id: 5,
+        title: "Vadi Kafe Civarı",
+        difficulty: "Orta",
+        reward: "LoL/Valorant Kodu",
+        clue: "İpucu yakında eklenecek...",
+        found: false,
+        finder: "",
+        image: ""
+      },
+     
+      {
+        id: 6,
+        title: "Vadi Kafe Civarı",
+        difficulty: "Zor",
+        reward: "LoL/Valorant Kodu + Kahve",
+        clue: ":)",
+        found: false,
+        finder: "",
+        image: ""
+      },
+      {
+        id: 7,
+        title: "Vadi Kafe Civarı",
+        difficulty: "Çok Zor",
+        reward: "LoL/Valorant Kodu + Yemek Kuponu",
+        clue: "Sessiz, pek uğranmayan ve içinde masaların durduğu o oda...",
+        found: false,
+        finder: "",
+        image: ""
+      }
+    ];
+
+    let currentFilter = "all";
+    const grid = document.getElementById("grid");
+
+    function render() {
+      const foundCount = STICKERS.filter(s => s.found).length;
+      document.getElementById("progress-text").textContent = `${foundCount} / ${STICKERS.length} Bulundu`;
+      document.getElementById("progress-bar").style.width = `${(foundCount / STICKERS.length) * 100}%`;
+
+      const filtered = STICKERS.filter(s => {
+        if (currentFilter === "found") return s.found;
+        if (currentFilter === "searching") return !s.found;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(s => `
+        <div class="card ${s.found ? "found" : ""}">
+          <div class="photo-wrap" ${s.image ? `onclick="openLightbox('${s.image}')"` : ""}>
+            ${s.image
+              ? `<img src="${s.image}" alt="${s.title}" />`
+              : `<div class="placeholder">${s.found ? "Fotoğraf yakında" : "Henüz bulunmadı 🔍"}</div>`
+            }
+            <span class="status-pill ${s.found ? "found" : "searching"}">
+              ${s.found ? "BULUNDU" : "ARANIYOR"}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <span>#${s.id} ${s.title}</span>
+              <span class="diff">${s.difficulty}</span>
+            </div>
+            <div class="reward">🎁 ${s.reward}</div>
+            <div class="clue">💡 ${s.clue}</div>
+            ${s.found ? `<div class="finder">✅ Bulan: ${s.finder || "Üye"}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
